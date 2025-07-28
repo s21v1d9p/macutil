@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+set -euo pipefail
+
 # shellcheck disable=SC2034
 
 RC=''
@@ -24,7 +26,7 @@ return 0
 
 setup_askpass() {
     # Create a temporary askpass helper script
-    ASKPASS_SCRIPT="/tmp/macutil_askpass_$$"
+    ASKPASS_SCRIPT="/tmp/macutil_askpass_$"
     cat > "$ASKPASS_SCRIPT" << 'EOF'
 #!/bin/sh
 osascript -e 'display dialog "Administrator password required for MacUtil setup:" default answer "" with hidden answer' -e 'text returned of result' 2>/dev/null
