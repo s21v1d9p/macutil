@@ -1,7 +1,5 @@
 #!/bin/sh -e
 
-set -euo pipefail
-
 # shellcheck disable=SC2034
 
 RC=''
